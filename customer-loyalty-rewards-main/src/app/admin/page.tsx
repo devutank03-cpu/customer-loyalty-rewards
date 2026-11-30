@@ -121,15 +121,9 @@ export default function AdminDashboardPage() {
   const [revokingCodeId, setRevokingCodeId] = useState<string | null>(null)
   const [copiedCode, setCopiedCode] = useState<string | null>(null)
 
-  // Check existing session on mount
+  // Ensure fresh login on mount (no pre-filled password)
   useEffect(() => {
-    const savedPasscode = sessionStorage.getItem('factory_admin_passcode')
-    if (savedPasscode) {
-      setPasscode(savedPasscode)
-      verifyAndLoadOverview(savedPasscode)
-    } else {
-      setIsVerifyingAuth(false)
-    }
+    setIsVerifyingAuth(false)
   }, [])
 
   async function verifyAndLoadOverview(codeToTest: string) {
@@ -395,7 +389,8 @@ export default function AdminDashboardPage() {
                   type="password"
                   required
                   autoFocus
-                  placeholder="Enter passcode (e.g. factory2026)"
+                  autoComplete="new-password"
+                  placeholder="Enter admin passcode"
                   value={passcode}
                   onChange={(e) => setPasscode(e.target.value)}
                   className="w-full px-4 py-3.5 text-sm bg-slate-900/90 border border-white/10 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all font-mono text-slate-100 placeholder:text-slate-600"
