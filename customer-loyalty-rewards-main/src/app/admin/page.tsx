@@ -390,7 +390,7 @@ export default function AdminDashboardPage() {
                   required
                   autoFocus
                   autoComplete="new-password"
-                  placeholder="Enter admin passcode"
+                  placeholder="Enter passcode (factory2026)"
                   value={passcode}
                   onChange={(e) => setPasscode(e.target.value)}
                   className="w-full px-4 py-3.5 text-sm bg-slate-900/90 border border-white/10 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all font-mono text-slate-100 placeholder:text-slate-600"
